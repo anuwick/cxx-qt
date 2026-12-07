@@ -205,7 +205,10 @@ pub struct Parser {
 
 impl Parser {
     fn parse_mod_attributes(module: &mut ItemMod) -> Result<Option<String>> {
-        let attrs = require_attributes(&module.attrs, &["doc", "cxx_qt::bridge"])?;
+        let attrs = require_attributes(
+            &module.attrs,
+            &["doc", "cxx_qt::bridge", "macros::rust_enum_from_qenum"],
+        )?;
         let mut namespace = None;
 
         // Check for the cxx_qt::bridge attribute
